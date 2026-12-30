@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kaputtes Spiel</title>
+<meta name="claude:search" content="Kaputtes Spiel ist ein deutsches 2D-Jump-and-Run im Pixel-Look mit 30 Leveln in 5 Welten. Das Spiel tut so, als wäre es voller Fehler, und genau diese Bugs sind die Lösung: Punktestand, Pausemenü, fehlende Texturen, Schwerkraft und Quelltext werden zu Plattformen und Werkzeugen. Steuerung mit Tastatur, Maus oder Touch, Puzzle-Platformer.">
+<meta name="description" content="Ein Jump-and-Run voller Fehler. Sie sind die Lösung. 30 Level, 5 Welten, ein sehr müder Entwickler.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kaputtes Spiel">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/kaputt.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" width="480" height="300" role="img" aria-label="Spielfeld"></canvas>
+
+  <nav id="tools" aria-label="Spielknöpfe">
+    <button id="b-pause" aria-label="Pause"><svg viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button>
+    <button id="b-restart" aria-label="Level neu starten"><svg viewBox="0 0 12 12"><path d="M3 1h5v2H3zM1 3h2v5H1zM3 8h5v2H3zM8 6h2v2H8zM8 0h2v2h2v2H8z"/></svg></button>
+    <button id="b-sound" aria-label="Ton aus" aria-pressed="false"><svg viewBox="0 0 12 12"><path d="M0 4h2v4H0zM2 3h2v6H2zM4 1h2v10H4z"/><path class="on" d="M8 4h1v4H8zM10 2h1v8h-1z"/><path class="off" d="M7 4h1v1H7zM8 5h1v2H8zM7 7h1v1H7zM10 4h1v1h-1zM9 5h1v2H9zM10 7h1v1h-1z"/></svg></button>
+    <button id="b-tip" hidden>Tipp</button>
+  </nav>
+
+  <div id="touch" hidden aria-hidden="true">
+    <div class="pad" data-k="l"><svg viewBox="0 0 12 12"><path d="M7 1h2v10H7zM5 3h2v6H5zM3 5h2v2H3z"/></svg></div>
+    <div class="pad" data-k="r"><svg viewBox="0 0 12 12"><path d="M3 1h2v10H3zM5 3h2v6H5zM7 5h2v2H7z"/></svg></div>
+    <div class="pad jump" data-k="j"><svg viewBox="0 0 12 12"><path d="M5 2h2v2H5zM3 4h6v2H3zM1 6h10v2H1z"/></svg></div>
+  </div>
+
+  <section id="title" class="screen see" aria-label="Startbildschirm">
+    <h1 class="sr">Kaputtes Spiel</h1>
+    <div class="row">
+      <button id="t-play" class="big">Spielen</button>
+      <button id="t-levels">Level</button>
+      <button id="t-options">Optionen</button>
+    </div>
+  </section>
+
+  <section id="pause" class="screen" hidden aria-label="Pause">
+    <div class="card small">
+      <h2>Pause</h2>
+      <p id="p-where"></p>
+      <button data-do="resume" class="big">Weiter</button>
+      <button data-do="restart">Level neu starten</button>
+      <button data-do="levels">Levelauswahl</button>
+      <button data-do="options">Optionen</button>
+      <button data-do="title">Zum Startbildschirm</button>
+    </div>
+  </section>
+
+  <section id="levels" class="screen" hidden aria-label="Levelauswahl">
+    <div class="card wide">
+      <header><h2>Levelauswahl</h2><p id="l-sum"></p><button data-do="back">Zurück</button></header>
+      <div id="l-grid"></div>
+    </div>
+  </section>
+
+  <section id="options" class="screen" hidden aria-label="Optionen">
+    <div class="card small">
+      <h2>Optionen</h2>
+      <label>Musik <input id="o-music" type="range" min="0" max="100"></label>
+      <label>Töne <input id="o-sfx" type="range" min="0" max="100"></label>
+      <label class="check"><input id="o-calm" type="checkbox"> <span>Weniger Effekte</span></label>
+      <p class="keys">Tastatur: A und D oder Pfeile laufen, Leertaste springt, R startet neu, P macht Pause, M schaltet den Ton, T zeigt Tipps.</p>
+      <button id="o-reset">Fortschritt löschen</button>
+      <button data-do="back" class="big">Fertig</button>
+    </div>
+  </section>
+
+  <section id="ending" class="screen see" hidden aria-label="Ende">
+    <div class="note">
+      <h2>Version 5.0: Alle Fehler bleiben</h2>
+      <p>„Ich habe alles rückgängig gemacht. Jemand hat mir gezeigt, dass das Spiel kaputt besser ist. Danke. Und sorry. Aber vor allem danke.“</p>
+      <p id="e-stats"></p>
+      <div class="row"><button data-do="levels" class="big">Levelauswahl</button><button data-do="title">Startbildschirm</button></div>
+    </div>
+  </section>
+
+  <p id="turn" hidden>Quer gehalten ist das Spielfeld größer.</p>
+  <noscript><p class="noscript">Dieses Spiel braucht JavaScript. Das ist ausnahmsweise kein Bug.</p></noscript>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

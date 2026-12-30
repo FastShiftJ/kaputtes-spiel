@@ -1,0 +1,13 @@
+{
+  "name": "kaputtes-spiel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy",
+    "test": "node test/loesbar.mjs && node test/zufall.mjs",
+    "test:suche": "node test/loesbar.mjs --suche",
+    "test:browser": "node test/browser.mjs ziel && node test/browser.mjs käfer && node test/geraete.mjs"
+  }
+}
